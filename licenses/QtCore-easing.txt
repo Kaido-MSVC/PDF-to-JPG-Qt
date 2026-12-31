@@ -1,16 +1,16 @@
 Easing Equations by Robert Penner
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-easing.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-easing.html
 
 Used in Qt Core (QEasingCurve).
 
 The sources can be found in qtbase/src/3rdparty/easing/easing.cpp.
 
-Project Homepage (http://robertpenner.com/easing/)
+Project Homepage
 
 Copyright (c) 2001 Robert Penner
 
-BSD 3-clause "New" or "Revised" License (https://spdx.org/licenses/BSD-3-Clause.html).
+BSD 3-clause "New" or "Revised" License.
 
 Copyright (c) 2001 Robert Penner
 All rights reserved.

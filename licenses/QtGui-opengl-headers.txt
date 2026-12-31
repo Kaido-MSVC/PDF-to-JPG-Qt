@@ -1,6 +1,6 @@
 OpenGL Headers, version Revision 27684
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-opengl-headers.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-opengl-headers.html
 
 OpenGL header generated from the Khronos OpenGL / OpenGL ES XML API Registry.
 
@@ -8,11 +8,11 @@ Used on Windows and Linux in the OpenGL related headers of Qt GUI.
 
 The sources can be found in qtbase/src/gui/opengl/qopenglext.h.
 
-Project Homepage (https://www.khronos.org/), upstream version: Revision 27684
+Project Homepage, upstream version: Revision 27684
 
 Copyright (c) 2013-2014 The Khronos Group Inc.
 
-MIT License (https://spdx.org/licenses/MIT.html).
+MIT License.
 
 Copyright (c) 2013-2014 The Khronos Group Inc.
 

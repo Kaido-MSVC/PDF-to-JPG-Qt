@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT/'work'/time.strftime('resume-%Y%m%d-%H%M%S')
 WORK.mkdir(parents=True)
 DEPLOY = WORK/'中文 日本語 portable'
-shutil.copytree(ROOT/'dist-test', DEPLOY)
+shutil.copytree(ROOT/'dist-test-1.1.2', DEPLOY)
 EXE = DEPLOY/'PDF-to-JPG_QT.exe'
 ENV = {k:v for k,v in os.environ.items() if not k.startswith(('QT_', 'QML'))}
 ENV['PATH'] = str(Path(os.environ['SystemRoot'])/'System32')
@@ -103,6 +103,13 @@ for key in ('outputContract','qt','qtPdfSha256'):
                  if key == 'qtPdfSha256' else 'changed')
     manifest.write_text(json.dumps(meta))
     rejected('identity-'+key,folder)
+folder = clone('legacy-v1.1.1')
+manifest = folder/'.pdf2jpg-batch.json'
+meta = json.loads(manifest.read_text(encoding='utf8'))
+meta.update(qt='6.12.0',qtPdfSha256='bd0de9654ce7eb950e1c57f36e706da09e7d49da4cdd11a41934d53ab14398ea')
+manifest.write_text(json.dumps(meta))
+r = rejected('legacy-v1.1.1', folder)
+assert '批次身分不符' in ' '.join(r['files'][0]['errors'])
 folder = clone('legacy-v1.1.0')
 manifest = folder/'.pdf2jpg-batch.json'
 meta = json.loads(manifest.read_text(encoding='utf8'))

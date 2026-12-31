@@ -1,6 +1,6 @@
 XSVG
 
-Source: qtbase v6.12.0 (commit 025bdad181de241e81bf853c8a2d7bf3d19261a9), src/gui/util/LICENSE.XSVG.txt
+Source: qtbase v6.12.1 (commit 5af1a37e31a869cd6eb8a73d82e2c71a450e6634), src/gui/util/LICENSE.XSVG.txt
 Attribution: src/gui/util/qt_attribution.json (Id: xsvg; used in Qt GUI, src/gui/util/qguisvg.cpp; LicenseId: HPND-sell-variant)
 
 Some code for arc handling is derived from code from the XSVG project.

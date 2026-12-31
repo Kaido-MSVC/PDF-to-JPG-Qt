@@ -1,6 +1,6 @@
 Vulkan Memory Allocator, version 3.3.0
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-vulkanmemoryallocator.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-vulkanmemoryallocator.html
 
 Vulkan Memory Allocator
 
@@ -8,11 +8,11 @@ Memory management for the Vulkan backend of QRhi.
 
 The sources can be found in qtbase/src/3rdparty/VulkanMemoryAllocator.
 
-Project Homepage (https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator), upstream version: 3.3.0
+Project Homepage, upstream version: 3.3.0
 
 Copyright (c) 2017-2025 Advanced Micro Devices, Inc. All rights reserved.
 
-MIT License (https://spdx.org/licenses/MIT.html).
+MIT License.
 
 Copyright (c) 2017-2019 Advanced Micro Devices, Inc. All rights reserved.
 

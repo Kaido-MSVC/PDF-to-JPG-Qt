@@ -1,6 +1,6 @@
 WebGradients
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-webgradients.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-webgradients.html
 
 WebGradients is a free collection of 180 linear gradients.
 
@@ -8,11 +8,11 @@ Used in Qt GUI to provide presets for QGradient.
 
 The sources can be found in qtbase/util/gradientgen/webgradients.css.
 
-Project Homepage (https://webgradients.com/)
+Project Homepage
 
 Copyright (c) 2017 itmeo
 
-MIT License (https://spdx.org/licenses/MIT.html).
+MIT License.
 
 MIT License
 

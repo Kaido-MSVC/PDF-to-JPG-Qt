@@ -1,6 +1,6 @@
 Secure Hash Algorithm SHA-3 - brg_endian, version 1.0.0
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-sha3-endian.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-sha3-endian.html
 
 SHA-3, originally known as Keccak, is a cryptographic hash function.
 
@@ -12,7 +12,7 @@ upstream version: 1.0.0
 
 Copyright (c) 1998-2013, Brian Gladman, Worcester, UK. All rights reserved.
 
-BSD 2-clause "Simplified" License (https://spdx.org/licenses/BSD-2-Clause.html).
+BSD 2-clause "Simplified" License.
 
 Copyright (c) 1998-2013, Brian Gladman, Worcester, UK. All rights reserved.
 

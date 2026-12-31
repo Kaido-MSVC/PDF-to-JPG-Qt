@@ -1,6 +1,6 @@
 X Server helper
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-xserverhelper.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-xserverhelper.html
 
 Code from X11's region.h, Region.c, poly.h, and PolyReg.c
 
@@ -8,7 +8,7 @@ Used in Qt GUI (QRegion).
 
 The sources can be found in qtbase/src/gui/painting/qregion.cpp.
 
-Project Homepage (https://www.x.org/)
+Project Homepage
 
 Copyright (c) 1987, 1988 X Consortium
 Copyright 1987, 1988 by Digital Equipment Corporation, Maynard, Massachusetts.

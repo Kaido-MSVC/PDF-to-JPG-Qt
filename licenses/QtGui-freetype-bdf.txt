@@ -1,6 +1,6 @@
 Freetype 2 - Bitmap Distribution Format (BDF) support
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-freetype-bdf.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-freetype-bdf.html
 
 FreeType is a freely available software library to render fonts.
 
@@ -8,12 +8,12 @@ Optionally used in Qt GUI and platform plugins. Configure with -no-freetype, or 
 
 The sources can be found in qtbase/src/3rdparty/freetype/src/bdf.
 
-Project Homepage (http://www.freetype.org)
+Project Homepage
 
 Copyright (c) 2000 Computing Research Labs, New Mexico State University
 Copyright (c) 2001-2014 Francesco Zappa Nardelli
 
-MIT License (https://spdx.org/licenses/MIT.html).
+MIT License.
 
 Copyright (C) 2001-2002 by Francesco Zappa Nardelli
 

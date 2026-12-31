@@ -1,6 +1,6 @@
 Unicode Common Locale Data Repository (CLDR), version v48.2
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-unicode-cldr.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-unicode-cldr.html
 
 The Unicode CLDR provides key building blocks for software to support the world's languages, with the largest and most extensive standard repository of locale data available.
 
@@ -8,11 +8,11 @@ Used in Qt Core (QTimeZone, QLocale).
 
 The sources can be found in qtbase/src/corelib/text/qlocale_data_p.h, qtbase/src/corelib/time/qtimezoneprivate_data_p.h, qtbase/src/corelib/time/qtimezonelocale_data_p.h, qtbase/src/corelib/time/qhijricalendar_data_p.h, qtbase/src/corelib/time/qjalalicalendar_data_p.h, qtbase/src/corelib/time/qromancalendar_data_p.h, and qtbase/util/locale_database/testlocales/localemodel.cpp.
 
-Project Homepage (https://cldr.unicode.org/), upstream version: v48.2
+Project Homepage, upstream version: v48.2
 
 Copyright (C) 2004-2025 Unicode, Inc.
 
-Unicode License v3 (https://spdx.org/licenses/Unicode-3.0.html).
+Unicode License v3.
 
 UNICODE LICENSE V3
 

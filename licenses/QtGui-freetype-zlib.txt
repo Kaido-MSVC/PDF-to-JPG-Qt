@@ -1,6 +1,6 @@
 Freetype 2 - zlib
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-freetype-zlib.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-freetype-zlib.html
 
 FreeType is a freely available software library to render fonts.
 
@@ -8,11 +8,11 @@ Optionally used in Qt GUI and platform plugins. Configure with -no-freetype, or 
 
 The sources can be found in qtbase/src/3rdparty/freetype/src/gzip.
 
-Project Homepage (http://www.freetype.org)
+Project Homepage
 
 Copyright (C) 1995-2024 Jean-loup Gailly and Mark Adler
 
-zlib License (https://spdx.org/licenses/Zlib.html).
+zlib License.
 
 Copyright (C) 1995-2002 Jean-loup Gailly and Mark Adler
 

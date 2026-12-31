@@ -1,6 +1,6 @@
 Wintab API
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-wintab.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-wintab.html
 
 Wintab is a de facto API for pointing devices on Windows.
 

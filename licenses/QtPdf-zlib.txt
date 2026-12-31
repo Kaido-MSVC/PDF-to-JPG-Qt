@@ -1,6 +1,6 @@
-zlib (bundled in Qt PDF 6.140.0, shipped with Qt 6.12.0)
+zlib (bundled in Qt PDF 6.140.1, shipped with Qt 6.12.1)
 
-Source: Qt SBOM qtwebengine-chromium-pdf-6.140.0.spdx.json, LicenseRef-QtWebEngine-Chromium-Pdf-zlib
+Source: Qt SBOM qtwebengine-chromium-pdf-6.140.1.spdx, LicenseRef-QtWebEngine-Chromium-Pdf-zlib
 Official page: https://doc-snapshots.qt.io/qtpdf/qtpdf-3rdparty-zlib.html
 Version (SBOM): 1.3.1
 

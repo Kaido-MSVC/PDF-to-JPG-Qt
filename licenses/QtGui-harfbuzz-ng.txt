@@ -1,6 +1,6 @@
-HarfBuzz-NG, version 14.5.0
+HarfBuzz-NG, version 15.1.0
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-harfbuzz-ng.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-harfbuzz-ng.html
 
 HarfBuzz is an OpenType text shaping engine.
 
@@ -8,7 +8,7 @@ Optionally used in Qt GUI. Configure with -system-harfbuzz to force the use of t
 
 The sources can be found in qtbase/src/3rdparty/harfbuzz-ng.
 
-Project Homepage (http://harfbuzz.org), upstream version: 14.5.0 (https://github.com/harfbuzz/harfbuzz/releases/tag/14.5.0)
+Project Homepage, upstream version: 15.1.0
 
 Copyright © 2010-2022  Google, Inc.
 Copyright © 2015-2020  Ebrahim Byagowi
@@ -28,7 +28,7 @@ Copyright © 2018,2021  Khaled Hosny
 Copyright © 2018,2019,2020  Adobe, Inc
 Copyright © 2013-2015  Alexei Podtelezhnikov
 
-MIT License (https://spdx.org/licenses/MIT.html).
+MIT License.
 
 HarfBuzz is licensed under the so-called "Old MIT" license.  Details follow.
 For parts of HarfBuzz that are licensed under different licenses see individual

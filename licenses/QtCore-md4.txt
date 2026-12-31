@@ -1,6 +1,6 @@
 MD4
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-md4.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-md4.html
 
 An OpenSSL-compatible implementation of the RSA Data Security, Inc. MD4 Message-Digest Algorithm.
 
@@ -10,7 +10,7 @@ The sources can be found in qtbase/src/3rdparty/md4.
 
 Written by Alexander Peslyak - better known as Solar Designer <solar@openwall.com> - in 2001, and placed in the public domain. There's absolutely no warranty.
 
-Public Domain (https://spdx.org/licenses/CC0-1.0.html).
+Public Domain.
 
 Creative Commons Legal Code
 

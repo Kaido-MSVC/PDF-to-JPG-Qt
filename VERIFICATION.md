@@ -1,3 +1,87 @@
+# v1.1.2 本機維護與驗收
+
+2026-12-31。基準為 v1.1.1 的 f866a5d。**GO，通過本機維護及發布前驗收。** 以現有 Windows x64 環境、可信的程式資料夾及一般本機 PDF 轉換為範圍。
+
+發布前從指定 ZIP 重新解壓，使用正式 EXE 的圖形介面轉換兩頁合成 PDF。兩張 JPG 均可完整解碼，尺寸 800 × 600、RGB、200 DPI，白底與圖形取樣符合預期，逐頁 SHA-256 均與完成紀錄一致。批次紀錄顯示完成 1 份、儲存 2 頁、失敗 0 份。正式 EXE 的 FileVersion 與 ProductVersion 均為 1.1.2。測試後還原使用者偏好設定。
+
+## 封裝
+
+- `work/v1.1.2-local/PDF-to-JPG-Qt-1.1.2-Windows-x64-Portable.zip`，15,812,911 位元組（15.08 MiB）。SHA-256 為 `e98eb5f03cc22125d25395e2d1e699a11718b74306fd6cb0150c101be46346d3`，同目錄有 `SHA256SUMS.txt`。
+- 正式 EXE SHA-256 為 `f9785937b860f9160725a15f81d9d53f94e9dda7aefbf7774dc0038c687abcf9`。ZIP CRC、解壓後 74 個檔案的名稱與 SHA-256 均通過，合計 35,740,905 位元組。原 v1.1.1 ZIP 雜湊仍為 `3052b3b3e967c9bfcfa661736d244e0880aa577e7677f78e504472baca7fe33c`，原 dist EXE 亦符合歷史紀錄。
+- 乾淨 PATH 啟動正式部署及解壓版，確認 5 個 Qt DLL 和 qwindows 由程式資料夾載入，MSVCP140 來自 System32。9 個 Qt 二進位檔均為 x64，逐檔對照 SDK SHA-256 且 Authenticode 有效。正式 EXE 未簽章。正式版 CMake 為 Release、PDF2JPG_TESTING=OFF。檢查診斷參數、測試 INI、故障注入字串與 ASan 標記均未出現。
+- Qt Core、Gui、Widgets、Network、Pdf 保留。外掛保留 qwindows、qmodernwindowsstyle、qjpeg、qpdf。Qt SVG、Qt Image Formats 額外格式、TLS、網路資訊、TUIO 和 SVG 圖示引擎排除。資源為內嵌 PNG、ICO。未附 Debug、PDB、開發文件、MSVC 或 Windows SDK DLL。Qt 原廠 DLL 含其建置帳號 qt 的原始碼或 PDB 路徑，找不到本機使用者名稱、專案或 SDK 絕對路徑。保留原廠簽章。
+- 依 `D:/licenses/README.md` 核對 LGPLv3、GPLv3、QtEntryPoint BSD、Qt 6.12.1 attribution、Qt PDF SPDX。更新第三方聲明與內嵌資源，補列 AGG、GN、NASM 條文。Qt 採動態連結，原始碼位置及替換方式見 [第三方聲明](THIRD_PARTY_NOTICES.md)。授權核對為本機文件及套件驗證。
+
+## 版本與來源
+
+| 元件 | v1.1.1 | v1.1.2 |
+| --- | --- | --- |
+| Qt Base、Core、GUI、Widgets、Network | 6.12.0 | 6.12.1 |
+| Qt SVG、Qt Image Formats | 6.12.0 隨附 | SDK 6.12.1，封裝移除 |
+| Qt PDF、qpdf | 6.140.0 | 6.140.1 |
+| Qt WebEngine 公告的 Chromium 安全修補基準 | 157.0.8103.50 | 158.0.8127.89 |
+| Qt Base PCRE2、sljit | 10.48 | 10.49 |
+| Qt Base zlib、libpng、libjpeg-turbo | 1.3.2、1.6.58、3.2.0 | 1.4、1.6.59、3.2.1 |
+| Qt Base FreeType、HarfBuzz | 2.14.3、14.5.0 | 2.15.0、15.1.0 |
+| TinyCBOR、MD4C | 7.0、0.5.3 | 7.1、0.6.0 |
+| PDF 內嵌 ICU | 74-2 | 78-2 |
+| PDF 內嵌 libjpeg-turbo、libpng、zlib | 3.1.0、1.6.59、1.3.1 | 同左 |
+| PDF 內嵌 FreeType、OpenJPEG、Little CMS、fast_float | VER-2-13-3-307-g27c1cb10a、2.5.3、2.15、7.0.0 | 同左 |
+| PDFium | 6.140.0 的 Chromium PDF 套件 | 6.140.1 的 Chromium PDF 套件，SPDX 未提供獨立版號 |
+
+[Qt 6.12.1](https://www.qt.io/blog/qt-6.12.1-released) · [Qt PDF 6.140.0](https://code.qt.io/cgit/qt/qtreleasenotes.git/plain/qtwebengine/6.140.0/release-note.md) · [Qt PDF 6.140.1](https://code.qt.io/cgit/qt/qtreleasenotes.git/plain/qtwebengine/6.140.1/release-note.md)
+
+Qt 6.12.0 到 6.12.1 的私有 API 有 ABI 差異。6.140.1 的官方預編譯版指定 6.12.1，Qt6PdfDependencies.cmake 指定 Core、Gui、Network 6.12.1。建置固定配對、驗證 PDF 版本與簽章及 CMake 套件位置。實際載入及轉換通過。SDK 在 `work/sdk112-released`，由官方 Windows MSVC x64 四個完整模組封裝組成。下載檔對照官方 SHA-1，另存 SHA-256 於 `work/sdk112-release.log`。官方 SPDX 的部分檔案 SHA-1 與最終簽章 DLL 不同，原因未核實。部署使用官方下載封裝與有效簽章及 SDK 逐檔雜湊作為依據，SPDX 用於版本、原始碼及授權核對。 [Qt Base 套件](https://download.qt.io/online/qtsdkrepository/windows_x86/desktop/qt6_6121/qt6_6121_msvc2022_64/) · [Qt PDF 套件](https://download.qt.io/online/qtsdkrepository/windows_x86/extensions/qtpdf/6121/61401/msvc2022_64/)
+
+C++23、MSVC 14.52.37025、Windows SDK 10.0.28000.0、CMake 4.5.2、Ninja 1.13.2。Ninja 從原腳本的 1.12.1 改用 PATH 的 1.13.2。測試用既有 PyMuPDF 2.3 與 Pillow 13.0.0。系統 MSVCP140、VCRUNTIME140、VCRUNTIME140_1 為 14.52.37029，Microsoft 官方 x64 連結取得的簽章有效安裝程式為 14.52.37025，未執行安裝。沒有提高最低工具版本。 [MSVC](https://devblogs.microsoft.com/cppblog/msvc-build-tools-version-14-52-now-generally-available/) · [Runtime](https://learn.microsoft.com/zh-tw/cpp/windows/latest-supported-vc-redist) · [CMake](https://github.com/Kitware/CMake/releases/tag/v4.5.2) · [Ninja](https://github.com/ninja-build/ninja/releases/tag/v1.13.2)
+
+## 安全公告與實際影響
+
+- **High，已更新**。CVE-2026-126901 為 Chromium PDF 釋放後使用，Qt 6.140.1 發布說明列入修補。PDF 解析為主要輸入面。Qt PDF 獨立 DLL 中的個別修補提交及舊版可觸發性未獨立驗證。 [Qt 發布說明](https://code.qt.io/cgit/qt/qtreleasenotes.git/plain/qtwebengine/6.140.1/release-note.md) · [Chromium 公告](https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-chromeos_01891834105.html)
+- **已更新至 Qt 6.12.1**。CVE-2026-124670（Windows GDI 字型越界讀）、CVE-2026-141946（QImage alpha mask 越界寫入）、CVE-2026-131915（XML 讀取器狀態）、CVE-2026-105924（CBOR 轉 JSON）、CVE-2026-116337、CVE-2026-134929、CVE-2026-134930（HTTP 回應處理）。本程式無主動 HTTP 下載、CBOR 轉換或直接呼叫 createAlphaMask。CVE-2026-95611 的 SVG 濾鏡亦於 6.12.1 修補，封裝省略 SVG。Qt Interface Framework、Qt Quick、Qt Multimedia、Qt WebEngine 瀏覽器、Qt NFC 與伺服器等專用公告未列為本程式缺失。 [Qt 公告總表](https://www.qt.io/security-advisories)
+- **Medium／Low，待 Qt 更新**。CVE-2026-124650（彩色字型載入堆疊溢位）與 CVE-2026-124632（點陣字型資訊洩漏）仍涵蓋 6.12.1，官方指向 6.12.2 或修補檔。程式未提供匯入外部字型功能，PDF 由 PDFium 渲染。未確認 PDF 字型可觸發相關 Qt GUI 路徑。 [124650](https://www.qt.io/blog/security-advisory-cve-2026-124650-qt) · [124632](https://www.qt.io/blog/security-advisory-cve-2026-124632-qt)
+- **已更新**。libpng CVE-2026-46675 於 1.6.59 修補，Qt Base 與 Qt PDF 均達該版。zlib 1.4 修補 CVE-2026-85091 與 CVE-2026-4738。PDF 內仍列 1.3.1，公告涉及非阻塞 gzwrite 和 contrib/infback9，未確認相應程式碼有連結或被呼叫。 [libpng](https://github.com/pnggroup/libpng/security/advisories/GHSA-qvg3-h654-xq3j) · [zlib](https://github.com/madler/zlib/releases/tag/v1.4)
+- **待上游，低直接暴露**。PCRE2 10.50 修補 10.49 的多項記憶體安全問題。本程式檔名檢查使用固定的簡單樣式，未接受外部正規表示式。HarfBuzz 15.2.0 修正異常字型導致的崩潰、停滯及資源耗用。Little CMS 2.20 修正異常色彩描述檔可能造成的崩潰。Qt 內嵌版本是否回補各項修正尚未確認。 [PCRE2](https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.50) · [HarfBuzz](https://github.com/harfbuzz/harfbuzz/releases/tag/15.2.0) · [Little CMS](https://github.com/mm2/Little-CMS/releases/tag/lcms2.20)
+- 另核對上游 libjpeg-turbo 3.2.2、ICU 79.1、OpenJPEG 2.5.4。保留官方 Qt 組合，不單獨置換內嵌元件。版本差距本身不足以判定漏洞或實際可達性。 [libjpeg-turbo](https://github.com/libjpeg-turbo/libjpeg-turbo/releases) · [ICU](https://github.com/unicode-org/icu/releases) · [OpenJPEG](https://github.com/uclouvain/openjpeg/releases)
+
+## 原始碼維護及驗收
+
+以本機 PDF、使用者選定的輸出目錄及既有批次為範圍，檢視 main.cpp、converter.cpp、converter.h、resume.h、資源與 manifest、CMake、PowerShell、Python 及 C++ 測試。正式 Cloudflare Full Audit Mode 請求 profile 為 quick，預檢後因隔離條件不足停止。實際採一般防禦性審查一輪及最終覆蓋度核對一次，無正式 Cloudflare 結果。未確認本專案自有程式碼的 Critical 或 High 缺失。
+
+- **Medium，已修正**。頁面幾何檢查原先允許單邊 100,000 像素，超出 JPEG 編碼能力。提前限制 65,500，保留有限值、像素及記憶體預算檢查。引擎測試涵蓋 65,500 與 65,501 兩側。
+- **Low，已修正**。取消後仍在事件佇列的密碼請求改為略過，避免延遲顯示對話框。批次報告改用同目錄暫存檔及不覆寫的重新命名，與 JPG、續傳紀錄一致。既有檔案競爭、拒寫與取消測試通過。未刻意製造 UUID 碰撞。
+- **Medium，剩餘限制**。影像預算只管理預留額，PDFium、字型、快取及解碼器另計。原生解析崩潰可使整個程序終止，取消須等目前呼叫返回。大型資料夾遞迴加入仍在 GUI 執行緒。批次鎖與來源鎖可防止一般並行操作，需信任輸出根目錄及其上層路徑。已驗證直接選取 Junction 或符號連結批次遭拒，未涵蓋第三方在執行期間置換祖先目錄或惡意環境變數。
+- **續傳**。舊版 Qt 及 PDF DLL 身分不符時拒絕續傳，保留舊頁面。新舊版本須分開處理。JPEG 發布後若中斷於憑證寫入前，需新建批次。延續第 2 版身分紀錄及原有完整性標準。
+
+| 驗證 | 實測 |
+| --- | --- |
+| 正式及測試 Release | 獨立建置成功，無編譯警告。CMake 可選 Vulkan headers 未找到 |
+| CTest | 1/1，含幾何、佇列及 100 次回呼失敗 |
+| verify.py | 49 項通過，新增截斷、空白及 270° 旋轉。160 頁 A4 300 DPI 全部解碼，35.472 秒，峰值工作集 164.5 MiB，預留 338,449,344 位元組。GUI 取消心跳 42 次 |
+| tests/verify_resume.py | 53 項通過，含舊版身分、取消重啟、損毀、鎖定、Junction、符號連結、A3 600 DPI、繁中與空格、超過 290 字元路徑 |
+| tests/verify_build.ps1 | 4 項通過，編譯與部署故障、兩種封裝回復 |
+| verify_deployment.py | 正式及解壓版通過，授權、版本、診斷字串、DLL 來源及乾淨 PATH 啟動 |
+| 額外拒寫測試 | 暫時禁止測試目錄建立檔案和資料夾，0 張輸出，報告寫入錯誤可見，還原 ACL |
+| MSVC /analyze、AddressSanitizer | C28301 三筆為 Windows SDK 與 Qt 標頭註釋，C6326 一筆為測試常數比較。ASan CTest 1/1，正常、加密、損毀、截斷、超大頁面及取消後再啟動通過，無 ASan 診斷。取消時尚未發布頁面，再啟動完成 100 頁 |
+
+未覆蓋原廠 DLL 內部的記憶體檢查、長時間模糊測試、真實磁碟寫滿、其他機器與 Windows 版本。完整自動化轉換測試採同 SDK 的 Release 測試版。正式 EXE 的轉換結果位於 `work/publish112/正式轉換`。其他證據位於 `work` 下的 `release112.log`、`test-build112.log`、`verify112.log`、`resume112.log`、`verify-build112.log`、`analysis112.log`、`asan112.log`、`acl112.json`、`release-deployment.json` 與 `bench112.log`。
+
+## 效能比較
+
+相同電腦、相同 24 頁 A4 紋理 PDF、300 DPI、品質 92、512 MiB，使用 v1.1.1 歷史 Release 測試封裝與新版 Release 測試封裝，交替執行各三次。計時取程式 elapsedMs，記憶體取 Windows 峰值工作集。各次 24 張 JPEG 的逐頁 SHA-256 序列一致。
+
+| 編碼執行緒 | 舊版中位耗時 | 新版中位耗時 | 耗時差 | 峰值工作集中位數 |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 11,712 ms | 11,484 ms | −1.9% | 129.8 → 129.5 MiB |
+| 4 | 5,646 ms | 5,946 ms | +5.3% | 196.6 → 196.4 MiB |
+
+單執行緒預留峰值 225,632,896 位元組，四執行緒 451,265,792 位元組，兩版相同。四執行緒新版各輪為 5,946、5,288、8,653 ms，舊版為 4,499、6,501、5,646 ms。樣本波動高於中位差，未見穩定的明顯退步。
+
+---
+
+以下為歷史版本驗收紀錄。
+
+
 # PDF to JPG_QT v1.1 驗收
 
 日期：2026-10-23（台北）。專案：D:/projects/PDF to JPG_QT。

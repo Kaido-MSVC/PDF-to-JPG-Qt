@@ -1,4 +1,4 @@
-﻿param([string]$QtRoot = 'D:\qt\6.12.0\msvc2022_64', [switch]$Testing)
+﻿param([string]$QtRoot = "$PSScriptRoot\work\sdk112-released", [switch]$Testing)
 
 $ErrorActionPreference = 'Stop'
 
@@ -23,7 +23,7 @@ function Publish-Package([string]$Stage, [string]$Destination, [string]$Backup) 
 }
 
 $projectRoot = $PSScriptRoot
-$distName = if ($Testing) { 'dist-test' } else { 'dist' }
+$distName = if ($Testing) { 'dist-test-1.1.2' } else { 'dist-1.1.2' }
 $testOption = if ($Testing) { 'ON' } else { 'OFF' }
 $QtRoot = (Resolve-Path -LiteralPath $QtRoot).Path
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -31,13 +31,16 @@ $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Componen
 if (!$vs) { throw '找不到 MSVC x64 工具鏈' }
 $vcvars = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
 $cmake = (Get-Command cmake.exe -CommandType Application | Select-Object -First 1).Source
-$ninja = 'D:\qt\Tools\Ninja\ninja.exe'
+$ninja = (Get-Command ninja.exe -CommandType Application | Select-Object -First 1).Source
 $deployer = Join-Path $QtRoot 'bin\windeployqt.exe'
 $qtpaths = Join-Path $QtRoot 'bin\qtpaths.exe'
 foreach ($path in $vcvars, $cmake, $ninja, $deployer, $qtpaths) {
     if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "找不到建置工具：$path" }
 }
 foreach ($relative in 'bin/Qt6Pdf.dll', 'plugins/imageformats/qpdf.dll') {
+    if ((Get-Item -LiteralPath (Join-Path $QtRoot $relative)).VersionInfo.FileVersion -ne '6.140.1.0') {
+        throw "Qt PDF 元件版本不符：$relative"
+    }
     $signature = Get-AuthenticodeSignature -LiteralPath (Join-Path $QtRoot $relative)
     if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'CN=The Qt Company Oy(,|$)') {
         throw "Qt PDF 元件簽章無法驗證：$relative"
@@ -66,7 +69,7 @@ if errorlevel 1 exit /b 1
 set "PATH=%PDF_BUILD_QT%\bin;%SystemRoot%\System32;%SystemRoot%"
 set "QT_PLUGIN_PATH="
 set "QT_QPA_PLATFORM_PLUGIN_PATH="
-"%PDF_BUILD_DEPLOYER%" --qtpaths "%PDF_BUILD_QTPATHS%" --release --no-compiler-runtime --no-translations --no-opengl-sw --no-system-d3d-compiler --no-system-dxc-compiler "%PDF_BUILD_STAGE%\PDF-to-JPG_QT.exe"
+"%PDF_BUILD_DEPLOYER%" --qtpaths "%PDF_BUILD_QTPATHS%" --release --skip-plugin-types generic,networkinformation,tls,iconengines --exclude-plugins qgif,qicns,qico,qsvg,qtga,qtiff,qwbmp,qwebp --no-compiler-runtime --no-translations --no-opengl-sw --no-system-d3d-compiler --no-system-dxc-compiler "%PDF_BUILD_STAGE%\PDF-to-JPG_QT.exe"
 exit /b %errorlevel%
 '@ | Set-Content -LiteralPath $cmdFile -Encoding ascii
 

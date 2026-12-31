@@ -1,6 +1,6 @@
 tl::expected, version 41d3e1f48d682992a2230b2a715bca38b848b269
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-tlexpected.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-tlexpected.html
 
 Single header implementation of std::expected with functional-style extensions.
 
@@ -8,11 +8,11 @@ Available as a private type in all Qt modules
 
 The sources can be found in qtbase/src/corelib/global/qexpected_p.h.
 
-Project Homepage (https://github.com/TartanLlama/expected/), upstream version: 41d3e1f48d682992a2230b2a715bca38b848b269 (https://github.com/TartanLlama/expected/blob/41d3e1f48d682992a2230b2a715bca38b848b269/include/tl/expected.hpp)
+Project Homepage, upstream version: 41d3e1f48d682992a2230b2a715bca38b848b269
 
 To the extent possible under law, Sy Brand has waived all copyright and related or neighboring rights to the expected library. This work is published from: United Kingdom.
 
-Creative Commons Zero v1.0 Universal (https://spdx.org/licenses/CC0-1.0.html).
+Creative Commons Zero v1.0 Universal.
 
 Creative Commons Legal Code
 

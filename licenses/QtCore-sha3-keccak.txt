@@ -1,6 +1,6 @@
 Secure Hash Algorithm SHA-3 - Keccak, version 3.2
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-sha3-keccak.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-sha3-keccak.html
 
 SHA-3, originally known as Keccak, is a cryptographic hash function.
 
@@ -14,7 +14,7 @@ Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche.
 To the extent possible under law, the implementers have waived all copyright
 and related or neighboring rights to the source code in this file.
 
-Creative Commons Zero v1.0 Universal (https://spdx.org/licenses/CC0-1.0.html).
+Creative Commons Zero v1.0 Universal.
 
 CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE LEGAL SERVICES. DISTRIBUTION OF
 THIS DOCUMENT DOES NOT CREATE AN ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS

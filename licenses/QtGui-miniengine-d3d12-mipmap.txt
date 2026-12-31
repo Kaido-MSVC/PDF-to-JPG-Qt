@@ -1,6 +1,6 @@
 Mipmap generator for D3D12, version 0aa79bad78992da0b6a8279ddb9002c1753cb849
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-rhi-miniengine-d3d12-mipmap.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-rhi-miniengine-d3d12-mipmap.html
 
 Compute shader for mipmap generation from MiniEngine in DirectX-Graphics-Samples
 
@@ -8,11 +8,11 @@ Compute shader for mipmap generation with Direct 3D 12
 
 The sources can be found in qtbase/src/gui/rhi/mipmap.hlsl.
 
-Project Homepage (https://github.com/microsoft/DirectX-Graphics-Samples), upstream version: 0aa79bad78992da0b6a8279ddb9002c1753cb849
+Project Homepage, upstream version: 0aa79bad78992da0b6a8279ddb9002c1753cb849
 
 Copyright (c) 2015 Microsoft
 
-MIT License (https://spdx.org/licenses/MIT.html).
+MIT License.
 
 The MIT License (MIT)
 

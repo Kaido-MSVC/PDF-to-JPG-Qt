@@ -1,6 +1,6 @@
 MD5
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-md5.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-md5.html
 
 MD5 message-digest algorithm.
 
@@ -10,7 +10,7 @@ The sources can be found in qtbase/src/3rdparty/md5.
 
 Written by Colin Plumb in 1993, no copyright is claimed. Ian Jackson <ian@chiark.greenend.org.uk>.
 
-Public Domain (https://spdx.org/licenses/CC0-1.0.html).
+Public Domain.
 
 Creative Commons Legal Code
 

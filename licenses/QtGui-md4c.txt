@@ -1,6 +1,6 @@
-MD4C, version 0.5.3
+MD4C, version 0.6.0
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-md4c.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-md4c.html
 
 A CommonMark-compliant Markdown parser.
 
@@ -8,15 +8,15 @@ Optionally used in QTextDocument if configured with textmarkdownreader.
 
 The sources can be found in qtbase/src/3rdparty/md4c.
 
-Project Homepage (https://github.com/mity/md4c), upstream version: 0.5.3 (https://github.com/mity/md4c/releases/tag/release-0.5.3)
+Project Homepage, upstream version: 0.6.0
 
-Copyright © 2016-2024 Martin Mitáš
+Copyright © 2016-2026 Martin Mitáš
 
-MIT License (https://spdx.org/licenses/MIT.html).
+MIT License.
 
 # The MIT License (MIT)
 
-Copyright © 2016-2024 Martin Mitáš
+Copyright © 2016-2026 Martin Mitáš
 
 Permission is hereby granted, free of charge, to any person obtaining a
 copy of this software and associated documentation files (the “Software”),

@@ -1,6 +1,6 @@
 Freetype 2 - Portable Compiled Format (PCF) support
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-freetype-pcf.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-freetype-pcf.html
 
 FreeType is a freely available software library to render fonts.
 
@@ -8,7 +8,7 @@ Optionally used in Qt GUI and platform plugins. Configure with -no-freetype, or 
 
 The sources can be found in qtbase/src/3rdparty/freetype/src/pcf.
 
-Project Homepage (http://www.freetype.org)
+Project Homepage
 
 Copyright (c) 2001, 2012 David Turner, Robert Wilhelm, and Werner Lemberg
 Copyright (c) 2000-2014 Francesco Zappa Nardelli

@@ -1,6 +1,6 @@
-LibPNG, version 1.6.58
+LibPNG, version 1.6.59
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-libpng.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-libpng.html
 
 libpng is the official PNG reference library.
 
@@ -8,7 +8,7 @@ Used in the qpng image plugin. Configure with -system-libpng or -no-libpng to av
 
 The sources can be found in qtbase/src/3rdparty/libpng.
 
-Project Homepage (http://www.libpng.org/pub/png/libpng.html), upstream version: 1.6.58 (https://download.sourceforge.net/libpng/libpng-1.6.58.tar.xz)
+Project Homepage, upstream version: 1.6.59
 
 Copyright (c) 1995-2026 The PNG Reference Library Authors
 Copyright (c) 2000-2026 Cosmin Truta

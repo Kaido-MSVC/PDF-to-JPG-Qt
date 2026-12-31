@@ -1,4 +1,4 @@
-﻿param([string]$QtRoot = 'D:\qt\6.12.0\msvc2022_64')
+﻿param([string]$QtRoot = "$PSScriptRoot\..\work\sdk112-released")
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -13,14 +13,14 @@ foreach ($name in 'CMakeLists.txt', 'main.cpp', 'converter.cpp', 'converter.h', 
 $checks = [Collections.Generic.List[string]]::new()
 $shell = (Get-Process -Id $PID).Path
 $buildScript = Join-Path $fixture 'build.ps1'
-foreach ($name in 'dist', 'dist-test') {
+foreach ($name in 'dist-1.1.2', 'dist-test-1.1.2') {
     $folder = Join-Path $fixture $name
     New-Item -ItemType Directory -Path $folder | Out-Null
     Set-Content -LiteralPath (Join-Path $folder 'previous.txt') -Value "previous $name" -Encoding ascii
 }
 
 function Assert-PreviousPackages {
-    foreach ($name in 'dist', 'dist-test') {
+    foreach ($name in 'dist-1.1.2', 'dist-test-1.1.2') {
         $files = @(Get-ChildItem -LiteralPath (Join-Path $fixture $name) -Force)
         if ($files.Count -ne 1 -or $files[0].Name -ne 'previous.txt' -or
             (Get-Content -LiteralPath $files[0].FullName) -ne "previous $name") {
@@ -59,7 +59,7 @@ $definition = $ast.Find({ param($node)
     $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Publish-Package'
 }, $false)
 . ([scriptblock]::Create($definition.Extent.Text))
-foreach ($name in 'dist', 'dist-test') {
+foreach ($name in 'dist-1.1.2', 'dist-test-1.1.2') {
     $backup = Join-Path $fixture "$name-backup"
     $failed = $false
     try { Publish-Package (Join-Path $fixture 'absent-package') (Join-Path $fixture $name) $backup }

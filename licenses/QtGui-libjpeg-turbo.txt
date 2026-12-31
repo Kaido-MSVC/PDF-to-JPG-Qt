@@ -1,6 +1,6 @@
-LibJPEG-turbo, version 3.2.0
+LibJPEG-turbo, version 3.2.1
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-libjpeg.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-libjpeg.html
 
 The Independent JPEG Group's JPEG software
 
@@ -8,7 +8,7 @@ Used in the qjpeg image plugin. Configure with -system-libjpeg or -no-libjpeg to
 
 The sources can be found in qtbase/src/3rdparty/libjpeg.
 
-Project Homepage (http://libjpeg-turbo.virtualgl.org/), upstream version: 3.2.0 (https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.0/libjpeg-turbo-3.2.0.tar.gz)
+Project Homepage, upstream version: 3.2.1
 
 Copyright (C) 2009-2026 D. R. Commander
 Copyright (C) 1991-1998 Thomas G. Lane

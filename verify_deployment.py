@@ -3,15 +3,16 @@ from pathlib import Path
 import argparse, ctypes, hashlib, json, os, re, subprocess, time
 root=Path(__file__).resolve().parent
 parser = argparse.ArgumentParser()
-parser.add_argument('--qt-root', type=Path, default=Path('D:/qt/6.12.0/msvc2022_64'))
+parser.add_argument('--qt-root', type=Path, default=root/'work'/'sdk112-released')
+parser.add_argument('--package', type=Path, default=root/'dist-1.1.2')
 args = parser.parse_args()
 env=os.environ.copy();env['PATH']=str(Path(os.environ['SystemRoot'])/'System32')
 for k in list(env):
     if k.startswith(('QT_','QML')):env.pop(k,None)
 startup=subprocess.STARTUPINFO();startup.dwFlags|=subprocess.STARTF_USESHOWWINDOW;startup.wShowWindow=0
-exe=root/'dist'/'PDF-to-JPG_QT.exe'
+exe=args.package.resolve()/'PDF-to-JPG_QT.exe'
 executable = exe.read_bytes()
-for marker in ('--batch', '--smoke', 'PDF2JPG_FAIL_THREAD', 'PDF2JPG_CRASH_AFTER_PUBLISH'):
+for marker in ('--batch', '--smoke', 'PDF2JPG_FAIL_', 'PDF2JPG_HOLD_LOCK', 'test-settings.ini', 'PDF2JPG_CRASH_AFTER_PUBLISH'):
     assert marker.encode() not in executable and marker.encode('utf-16-le') not in executable, marker
 qt_dlls = {}
 for dll in sorted(exe.parent.rglob('*.dll')):
@@ -74,8 +75,11 @@ try:
         if any(Path(m).name.lower()=='qwindows.dll' for m in modules):break
         time.sleep(.1)
     for dll in ('Qt6Core.dll','Qt6Gui.dll','Qt6Widgets.dll','Qt6Pdf.dll','qwindows.dll'):
-        assert any(Path(m).name.lower()==dll.lower() and str(exe.parent).lower() in m.lower() for m in modules),dll
+        assert any(Path(m).name.lower()==dll.lower() and Path(m).is_relative_to(exe.parent) for m in modules),dll
     assert any(Path(m).name.lower()=='msvcp140.dll' and str(exe.parent).lower() not in m.lower() for m in modules),'msvcp140.dll not loaded from the system'
+    for m in modules:
+        if Path(m).name.lower().startswith('qt6'):
+            assert Path(m).parent == exe.parent, m
     result=dict(passed=True,exe=str(exe),loadedModules=sorted(modules),qtDllSha256=qt_dlls,
                 note='Idle startup verified; no conversion active when test process was terminated.')
     (root/'work'/'release-deployment.json').write_text(json.dumps(result,indent=2),encoding='utf8')

@@ -1,6 +1,6 @@
 SipHash Algorithm
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-siphash.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-siphash.html
 
 Implements the SipHash algorithm.
 
@@ -8,13 +8,13 @@ Used in Qt Core (QHash)
 
 The sources can be found in qtbase/src/3rdparty/siphash/siphash.cpp.
 
-Project Homepage (https://131002.net/siphash/)
+Project Homepage
 
 Copyright (C) 2012-2014 Jean-Philippe Aumasson
 Copyright (C) 2012-2014 Daniel J. Bernstein <djb@cr.yp.to>
 Copyright (C) 2016 Intel Corporation
 
-Creative Commons Zero v1.0 Universal (https://spdx.org/licenses/CC0-1.0.html).
+Creative Commons Zero v1.0 Universal.
 
 Creative Commons Legal Code
 

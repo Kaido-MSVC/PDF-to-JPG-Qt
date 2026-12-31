@@ -1,6 +1,6 @@
 Adobe Glyph List For New Fonts, version 1.7
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-aglfn.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-aglfn.html
 
 Provides standardized names for glyphs.
 
@@ -8,11 +8,11 @@ Used by PDF generator to make it easier for reader applications to resolve the o
 
 The sources can be found in qtbase/src/gui/text/qfontsubset_agl.cpp.
 
-Project Homepage (https://github.com/adobe-type-tools/agl-aglfn), upstream version: 1.7
+Project Homepage, upstream version: 1.7
 
 Copyright 2002, 2003, 2005, 2006, 2008, 2010, 2015 Adobe Systems
 
-BSD 3-Clause "New" or "Revised" License (https://spdx.org/licenses/BSD-3-Clause.html).
+BSD 3-Clause "New" or "Revised" License.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are

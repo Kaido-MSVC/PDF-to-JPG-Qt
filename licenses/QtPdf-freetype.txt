@@ -1,6 +1,6 @@
-FreeType (bundled in Qt PDF 6.140.0, shipped with Qt 6.12.0)
+FreeType (bundled in Qt PDF 6.140.1, shipped with Qt 6.12.1)
 
-Source: Qt SBOM qtwebengine-chromium-pdf-6.140.0.spdx.json, LicenseRef-QtWebEngine-Chromium-Pdf-freetype
+Source: Qt SBOM qtwebengine-chromium-pdf-6.140.1.spdx, LicenseRef-QtWebEngine-Chromium-Pdf-freetype
 Official page: https://doc-snapshots.qt.io/qtpdf/qtpdf-3rdparty-freetype.html
 Version (SBOM): VER-2-13-3-307-g27c1cb10a
 

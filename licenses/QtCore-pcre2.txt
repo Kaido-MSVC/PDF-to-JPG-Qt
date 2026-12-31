@@ -1,6 +1,6 @@
-PCRE2, version 10.48
+PCRE2, version 10.49
 
-Source: Qt 6.12.0 documentation, qtcore-attribution-pcre2.html
+Source: Qt 6.12.1 documentation, qtcore-attribution-pcre2.html
 
 The PCRE library is a set of functions that implement regular expression pattern matching using the same syntax and semantics as Perl 5.
 
@@ -8,7 +8,7 @@ Used in Qt Core (QRegularExpression).
 
 The sources can be found in qtbase/src/3rdparty/pcre2.
 
-Project Homepage (http://www.pcre.org/), upstream version: 10.48 (https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.48/pcre2-10.48.tar.bz2)
+Project Homepage, upstream version: 10.49
 
 Copyright (c) 1997-2007 University of Cambridge
 Copyright (c) 2007-2024 Philip Hazel

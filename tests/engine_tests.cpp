@@ -18,6 +18,11 @@ int main(int argc, char **argv) {
             try { pageGeometry(size, 600); } catch (const std::runtime_error &) { ++rejected; }
         }
         check(rejected == 6);
+        check(pageGeometry(QSizeF(65500, 1), 72).size.width() == 65500);
+        for (QSizeF size : {QSizeF(65501, 1), QSizeF(1, 65501)}) {
+            try { pageGeometry(size, 72); } catch (const std::runtime_error &) { ++rejected; }
+        }
+        check(rejected == 8);
         const auto page = pageGeometry(QSizeF(72,72),600);
         check(page.size == QSize(600,600) && page.bytes == 600LL*600*12+8*kMiB);
         check(kJpegDecodeLimitMiB == 306);

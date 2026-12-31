@@ -11,7 +11,6 @@
 #include <QPdfDocument>
 #include <QPdfDocumentRenderOptions>
 #include <QRegularExpression>
-#include <QSaveFile>
 #include <QTemporaryFile>
 #include <limits>
 #include <exception>
@@ -71,7 +70,10 @@ struct PageGeometry {
 
 PageGeometry pageGeometry(const QSizeF &pt, int dpi) {
     const double w = std::ceil(pt.width() * dpi / 72.0), h = std::ceil(pt.height() * dpi / 72.0);
-    if (!std::isfinite(w) || !std::isfinite(h) || w < 1 || h < 1 || w > 100000 || h > 100000 || w * h > kMaxPagePixels)
+    // libjpeg-turbo 的 JPEG_MAX_DIMENSION 限制，提前拒絕無法編碼的頁面。
+    constexpr int maxJpegDimension = 65500;
+    if (!std::isfinite(w) || !std::isfinite(h) || w < 1 || h < 1 ||
+        w > maxJpegDimension || h > maxJpegDimension || w * h > kMaxPagePixels)
         throw std::runtime_error("頁面尺寸過大或無效，請降低 DPI");
     return {QSize(int(w), int(h)), qint64(w) * qint64(h) * 12 + 8 * kMiB};
 }
@@ -535,11 +537,12 @@ void Converter::run() {
         if (QDir(settings.output).exists()) {
             const QString log = QDir(settings.output).filePath("batch-" + QUuid::createUuid().toString(QUuid::WithoutBraces) + ".json");
             const QByteArray bytes = QJsonDocument(result).toJson();
-            QSaveFile file(log);
-            if (!file.open(QIODevice::WriteOnly) || file.write(bytes) != bytes.size() || !file.commit()) {
+            QTemporaryFile file(QDir(settings.output).filePath(".pdf2jpg-XXXXXX.tmp"));
+            if (!file.open() || file.write(bytes) != bytes.size() || !file.flush() || !file.rename(log)) {
                 result["logError"] = ioError(log, file.errorString());
                 emit message(result["logError"].toString());
             } else {
+                file.setAutoRemove(false);
                 result["logPath"] = log;
                 emit message("批次紀錄：" + log);
             }

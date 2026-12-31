@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parent
 WORK=ROOT/'work'/time.strftime('verify-%Y%m%d-%H%M%S')
 WORK.mkdir(parents=True)
 DEPLOY=WORK/'中文 日本語 portable'
-shutil.copytree(ROOT/'dist-test',DEPLOY)
+shutil.copytree(ROOT/'dist-test-1.1.2',DEPLOY)
 EXE=DEPLOY/'PDF-to-JPG_QT.exe'
 ENV=os.environ.copy()
 for key in list(ENV):
@@ -97,6 +97,22 @@ r=run('wrong-password',[locked,normal],password='bad');assert states(r)==['faile
 r=run('skip-password',[locked,normal]);assert states(r)==['failed','completed']
 r=run('oversize',[huge,normal]);assert states(r)==['failed','completed']
 r=run('budget',[bench],dpi=600,memoryMiB=128);assert states(r)==['failed'] and r['peakImageReservationBytes']==0
+truncated=WORK/'截斷.pdf'
+truncated.write_bytes(normal.read_bytes()[:64])
+r=run('truncated',[truncated,normal])
+assert states(r)==['failed','completed'] and r['saved']==2
+rotated=WORK/'空白和旋轉.pdf'
+with pymupdf.open() as doc:
+    doc.new_page(width=288,height=216)
+    page=doc.new_page(width=288,height=216)
+    page.set_rotation(270)
+    doc.save(rotated)
+r=run('blank-rotation',[rotated],dpi=150)
+assert states(r)==['completed'] and r['saved']==2
+for jpg,size in zip(sorted(Path(r['files'][0]['folder']).glob('*.jpg')),[(600,450),(450,600)],strict=True):
+    with Image.open(jpg) as image:
+        image.load()
+        assert image.size==size and image.getextrema()==((255,255),)*3
 before={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in (WORK/'dpi200').rglob('*.jpg')}
 r=run('repeat',[normal],output=str(WORK/'dpi200'));assert states(r)==['completed'] and '(2)' in r['files'][0]['folder']
 assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in before.items())

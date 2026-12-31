@@ -1,6 +1,6 @@
 Vulkan API Registry, version 1.4.308
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-vulkan-xml-spec.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-vulkan-xml-spec.html
 
 Vulkan XML API Registry.
 
@@ -8,7 +8,7 @@ Used to dynamically generate the sources for the QVulkan(Device)Functions classe
 
 The sources can be found in qtbase/src/gui/vulkan/vk.xml.
 
-Project Homepage (https://www.khronos.org/), upstream version: 1.4.308
+Project Homepage, upstream version: 1.4.308
 
 Copyright (c) 2015-2025 The Khronos Group Inc.
 

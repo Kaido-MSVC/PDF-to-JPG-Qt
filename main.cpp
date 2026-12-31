@@ -514,7 +514,7 @@ private:
     }
 
     void promptPassword(const QString &source, bool retry) {
-        if (!worker) return;
+        if (!worker || !cancel->isEnabled()) return;
         auto *dialog = new QInputDialog(this);
         dialog->setWindowTitle("PDF 開啟密碼");
         dialog->setLabelText(source + (retry ? "\n密碼不正確，請重新輸入；取消可略過此檔案。" : "\n輸入密碼；取消可略過此檔案。"));

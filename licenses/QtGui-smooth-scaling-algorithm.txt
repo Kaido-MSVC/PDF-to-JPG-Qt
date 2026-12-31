@@ -1,6 +1,6 @@
 Smooth Scaling Algorithm
 
-Source: Qt 6.12.0 documentation, qtgui-attribution-smooth-scaling-algorithm.html
+Source: Qt 6.12.1 documentation, qtgui-attribution-smooth-scaling-algorithm.html
 
 Normal smoothscale method, based on Imlib2's smoothscale.
 
